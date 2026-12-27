@@ -15,17 +15,29 @@ const MONTHS = Array.from({ length: 12 }, (_, i) =>
   ru.localize.month(i as 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11),
 )
 
+const FULL_DATE_PATTERN = /^\d{2}\.\d{2}\.\d{4}$/
+
+const addDateDots = (value: string) => {
+  const digits = value.replace(/\D/g, '').slice(0, 8)
+  const day = digits.slice(0, 2)
+  const month = digits.length > 2 ? `.${digits.slice(2, 4)}` : ''
+  const year = digits.length > 4 ? `.${digits.slice(4)}` : ''
+  return `${day}${month}${year}`
+}
+
 const CURRENT_YEAR = getYear(new Date())
 const YEARS = Array.from({ length: CURRENT_YEAR - 1920 + 1 }, (_, i) => CURRENT_YEAR - i)
 
 export type BirthDatePickerProps = {
   value: string // '' or YYYY-MM-DD
   onChange: (value: string) => void
+  id?: string
   isError?: boolean
   'aria-describedby'?: string
 }
 
 export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
+  id,
   value,
   onChange,
   isError = false,
@@ -63,10 +75,16 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [openDropdown])
 
-  const handleDateChange = (date: Date | null) => {
+  const handleDateChange = (date: Date | null, event?: React.SyntheticEvent) => {
     setTempDate(date)
     if (!date) {
       onChange('')
+      return
+    }
+
+    const typedValue = event?.target instanceof HTMLInputElement ? event.target.value : ''
+    if (FULL_DATE_PATTERN.test(typedValue)) {
+      onChange(format(date, 'yyyy-MM-dd'))
     }
   }
 
@@ -91,14 +109,22 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
   return (
     <div className={styles.wrapper}>
       <DatePicker
+        id={id}
+        customInput={<input type="text" inputMode="numeric" />}
         open={isOpen}
         onInputClick={handleOpen}
         onClickOutside={handleCancel}
         selected={tempDate}
         onChange={handleDateChange}
+        onChangeRaw={(event) => {
+          if (event?.target instanceof HTMLInputElement) {
+            event.target.value = addDateDots(event.target.value)
+          }
+        }}
         shouldCloseOnSelect={false}
         locale="ru"
         dateFormat="dd.MM.yyyy"
+        strictParsing
         placeholderText="дд.мм.гггг"
         ariaInvalid={isError ? 'true' : undefined}
         ariaDescribedBy={ariaDescribedBy}

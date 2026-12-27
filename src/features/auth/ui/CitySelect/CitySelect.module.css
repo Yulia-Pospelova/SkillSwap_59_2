@@ -87,7 +87,8 @@
   color: var(--color-text);
 }
 
-.cityOption:hover {
+.cityOption:hover,
+.cityOption:focus-visible {
   background-color: var(--color-bg);
 }
 

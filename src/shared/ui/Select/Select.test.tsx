@@ -1,5 +1,6 @@
 import { createRef } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Select } from './Select';
 
 const options = [
@@ -130,6 +131,74 @@ describe('Select', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Язык English' })).toBeInTheDocument();
+  });
+
+  it('с клавиатуры: стрелки двигают по вариантам, Enter выбирает и возвращает фокус на кнопку', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Select options={options} value="" onChange={onChange} />);
+
+    const trigger = screen.getByRole('button');
+    trigger.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'Русский' })).toHaveFocus();
+
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'English' })).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+    expect(onChange).toHaveBeenCalledWith('en');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('с клавиатуры: Home и End переходят к первому и последнему варианту', async () => {
+    const user = userEvent.setup();
+    render(<Select options={options} value="en" onChange={() => { }} />);
+
+    screen.getByRole('button').focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('option', { name: 'English' })).toHaveFocus();
+
+    await user.keyboard('{End}');
+    expect(screen.getByRole('option', { name: 'Deutsch' })).toHaveFocus();
+
+    await user.keyboard('{Home}');
+    expect(screen.getByRole('option', { name: 'Русский' })).toHaveFocus();
+  });
+
+  it('с клавиатуры: Esc в списке закрывает его без выбора, фокус — на кнопке', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Select options={options} value="" onChange={onChange} />);
+
+    const trigger = screen.getByRole('button');
+    trigger.focus();
+    await user.keyboard('{ArrowDown}{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'English' })).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('с клавиатуры: уход по Tab закрывает список', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Select options={options} value="" onChange={() => { }} />
+        <button type="button">Дальше</button>
+      </>,
+    );
+
+    screen.getByRole('button', { name: /не указано/i }).focus();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'Русский' })).toHaveFocus();
+
+    await user.tab();
+
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
   it('помечает кнопку ошибкой и связывает с ней текст ошибки', () => {

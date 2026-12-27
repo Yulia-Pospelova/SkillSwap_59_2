@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useId } from 'react'
 import type { City, Gender, ProfileUpdate } from '@/shared/types'
 import { Input } from '@/shared/ui/Input'
 import { Select } from '@/shared/ui/Select'
@@ -45,6 +45,9 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
   isSaving = false,
   error = null,
 }) => {
+  const fieldIdPrefix = useId()
+  const birthDateId = `${fieldIdPrefix}-birth-date`
+  const genderLabelId = `${fieldIdPrefix}-gender-label`
   const [errors, setErrors] = useState<FormErrors>({})
   const [isPasswordOpen, setIsPasswordOpen] = useState(false)
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
@@ -171,16 +174,22 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
 
         <div className={styles.row}>
           <div className={styles.fieldGroup}>
-            <span className={styles.label}>Дата рождения</span>
+            <label className={styles.label} htmlFor={birthDateId}>
+              Дата рождения
+            </label>
             <BirthDatePicker
+              id={birthDateId}
               value={data.birth_date ?? ''}
               onChange={(val) => onChange({ birth_date: val || null })}
             />
           </div>
 
           <div className={styles.fieldGroup}>
-            <span className={styles.label}>Пол</span>
+            <span id={genderLabelId} className={styles.label}>
+              Пол
+            </span>
             <Select
+              labelId={genderLabelId}
               options={GENDER_OPTIONS}
               value={data.gender ?? ''}
               onChange={handleGenderChange}
