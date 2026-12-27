@@ -54,6 +54,8 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
 }) => {
   const [errors, setErrors] = useState<FormErrors>({})
   const errorIdPrefix = useId()
+  const birthDateId = `${errorIdPrefix}-birth-date`
+  const genderLabelId = `${errorIdPrefix}-gender-label`
   const birthDateErrorId = `${errorIdPrefix}-birth-date-error`
   const cityErrorId = `${errorIdPrefix}-city-error`
   const skillsErrorId = `${errorIdPrefix}-skills-error`
@@ -114,8 +116,11 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
 
         <div className={styles.row}>
           <div className={`${styles.fieldGroup} ${errors.birth_date ? styles.fieldError : ''}`}>
-            <span className={styles.label}>Дата рождения</span>
+            <label className={styles.label} htmlFor={birthDateId}>
+              Дата рождения
+            </label>
             <BirthDatePicker
+              id={birthDateId}
               value={data.birth_date}
               isError={Boolean(errors.birth_date)}
               aria-describedby={errors.birth_date ? birthDateErrorId : undefined}
@@ -134,8 +139,11 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
           </div>
 
           <div className={styles.fieldGroup}>
-            <span className={styles.label}>Пол</span>
+            <span id={genderLabelId} className={styles.label}>
+              Пол
+            </span>
             <Select
+              labelId={genderLabelId}
               options={GENDER_OPTIONS}
               value={data.gender ?? ''}
               onChange={handleGenderChange}

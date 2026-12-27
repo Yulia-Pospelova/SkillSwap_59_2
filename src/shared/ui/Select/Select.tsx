@@ -43,17 +43,23 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   ref,
 ) {
   const [isOpen, setIsOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const selectRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const optionRefs = useRef<(HTMLLIElement | null)[]>([])
   const triggerId = useId()
 
   const currentOption = options.find((opt) => opt.value === value)
   const displayText = currentOption ? currentOption.label : placeholder
   const isPlaceholder = !currentOption
+  const selectedIndex = options.findIndex((opt) => opt.value === value)
+  const lastIndex = options.length - 1
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (selectRef.current && !selectRef.current.contains(event.target as Node)) {
         setIsOpen(false)
+        setActiveIndex(null)
       }
     }
 
@@ -61,22 +67,80 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
+  useEffect(() => {
+    if (isOpen && activeIndex !== null) {
+      optionRefs.current[activeIndex]?.focus()
+    }
+  }, [isOpen, activeIndex])
+
+  const close = () => {
+    setIsOpen(false)
+    setActiveIndex(null)
+  }
+
+  const openWithKeyboard = (fallbackIndex: number) => {
+    setIsOpen(true)
+    setActiveIndex(selectedIndex >= 0 ? selectedIndex : fallbackIndex)
+  }
+
   const handleOptionClick = (optionValue: string) => {
     if (disabled) return
     onChange(optionValue)
-    setIsOpen(false)
+    close()
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return
 
     if (event.key === 'Escape') {
-      setIsOpen(false)
+      close()
     }
 
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      setIsOpen((prev) => !prev)
+      if (isOpen) {
+        close()
+      } else {
+        openWithKeyboard(0)
+      }
+    }
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      openWithKeyboard(event.key === 'ArrowDown' ? 0 : lastIndex)
+    }
+  }
+
+  const handleOptionKeyDown = (event: KeyboardEvent<HTMLLIElement>, index: number) => {
+    const nextIndex: Record<string, number> = {
+      ArrowDown: Math.min(index + 1, lastIndex),
+      ArrowUp: Math.max(index - 1, 0),
+      Home: 0,
+      End: lastIndex,
+    }
+
+    if (event.key in nextIndex) {
+      event.preventDefault()
+      setActiveIndex(nextIndex[event.key])
+      return
+    }
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      handleOptionClick(options[index].value)
+      triggerRef.current?.focus()
+      return
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      close()
+      triggerRef.current?.focus()
+      return
+    }
+
+    if (event.key === 'Tab') {
+      close()
     }
   }
 
@@ -103,10 +167,18 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       {...props}
     >
       <button
+        ref={triggerRef}
         id={labelId ? triggerId : undefined}
         type="button"
         className={isError ? `${styles.trigger} ${styles.triggerError}` : styles.trigger}
-        onClick={() => !disabled && setIsOpen((prev) => !prev)}
+        onClick={() => {
+          if (disabled) return
+          if (isOpen) {
+            close()
+          } else {
+            setIsOpen(true)
+          }
+        }}
         onKeyDown={handleKeyDown}
         disabled={disabled}
         aria-haspopup="listbox"
@@ -126,14 +198,19 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       </button>
 
       {isOpen && !disabled && (
-        <ul className={styles.dropdown} role="listbox">
-          {options.map((option) => (
+        <ul className={styles.dropdown} role="listbox" aria-labelledby={labelId}>
+          {options.map((option, index) => (
             <li
               key={option.value}
+              ref={(node) => {
+                optionRefs.current[index] = node
+              }}
               className={`${styles.option} ${option.value === value ? styles.selected : ''}`}
               onClick={() => handleOptionClick(option.value)}
+              onKeyDown={(event) => handleOptionKeyDown(event, index)}
               role="option"
               aria-selected={option.value === value}
+              tabIndex={-1}
             >
               {option.label}
             </li>

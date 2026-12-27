@@ -30,11 +30,11 @@ const renderForm = () => {
 }
 
 const getFields = () => ({
-  birthDate: screen.getByPlaceholderText('дд.мм.гггг'),
+  birthDate: screen.getByRole('textbox', { name: 'Дата рождения' }),
   city: screen.getByRole('textbox', { name: 'Город' }),
-  subcategory: screen
-    .getByText('Подкатегория навыка, которому хотите научиться')
-    .parentElement!.querySelector('button')!,
+  subcategory: screen.getByRole('button', {
+    name: 'Подкатегория навыка, которому хотите научиться Выберите подкатегорию',
+  }),
 })
 
 const expectLinkedError = (field: HTMLElement, text: string) => {
@@ -45,6 +45,32 @@ const expectLinkedError = (field: HTMLElement, text: string) => {
 }
 
 describe('RegisterPersonalForm', () => {
+  it('называет поля их подписями', () => {
+    renderForm()
+
+    expect(screen.getByRole('textbox', { name: 'Дата рождения' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Пол Не указан' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', {
+        name: 'Категория навыка, которому хотите научиться Выберите категорию',
+      }),
+    ).toBeInTheDocument()
+    expect(getFields().subcategory).toBeInTheDocument()
+  })
+
+  it('Esc закрывает список категорий и возвращает фокус на кнопку', async () => {
+    const user = userEvent.setup()
+    renderForm()
+
+    const category = screen.getByRole('button', { name: /^Категория навыка/ })
+    await user.click(category)
+    expect(category).toHaveAttribute('aria-expanded', 'true')
+
+    await user.keyboard('{Escape}')
+    expect(category).toHaveAttribute('aria-expanded', 'false')
+    expect(category).toHaveFocus()
+  })
+
   it('до отправки поля без пометки ошибки', () => {
     renderForm()
 

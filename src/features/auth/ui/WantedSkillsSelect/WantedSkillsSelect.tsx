@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useId, type KeyboardEvent } from 'react'
 import type { Category, Subcategory } from '@/shared/types'
 import { ArrowDownIcon } from '@/shared/ui/icons'
 import styles from './WantedSkillsSelect.module.css'
@@ -34,6 +34,23 @@ export const WantedSkillsSelect = ({
   const [openDropdown, setOpenDropdown] = useState<'category' | 'subcategory' | null>(null)
 
   const containerRef = useRef<HTMLDivElement>(null)
+  const categoryTriggerRef = useRef<HTMLButtonElement>(null)
+  const subcategoryTriggerRef = useRef<HTMLButtonElement>(null)
+
+  const idPrefix = useId()
+  const categoryLabelId = `${idPrefix}-category-label`
+  const categoryTriggerId = `${idPrefix}-category-trigger`
+  const subcategoryLabelId = `${idPrefix}-subcategory-label`
+  const subcategoryTriggerId = `${idPrefix}-subcategory-trigger`
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Escape' || openDropdown === null) return
+
+    event.preventDefault()
+    const trigger = openDropdown === 'category' ? categoryTriggerRef : subcategoryTriggerRef
+    setOpenDropdown(null)
+    trigger.current?.focus()
+  }
 
   useEffect(() => {
     if (openDropdown === null) return
@@ -133,11 +150,16 @@ export const WantedSkillsSelect = ({
   const subcategoryLabel = getSelectedLabel(selectedSubcategories, 'Выберите подкатегорию')
 
   return (
-    <div ref={containerRef} className={styles.container}>
+    <div ref={containerRef} className={styles.container} onKeyDown={handleKeyDown}>
       <div className={styles.field}>
-        <span className={styles.label}>Категория навыка, которому хотите научиться</span>
+        <span id={categoryLabelId} className={styles.label}>
+          Категория навыка, которому хотите научиться
+        </span>
 
         <Button
+          ref={categoryTriggerRef}
+          id={categoryTriggerId}
+          aria-labelledby={`${categoryLabelId} ${categoryTriggerId}`}
           variant="tertiary"
           isFullWidth
           className={styles.trigger}
@@ -171,9 +193,14 @@ export const WantedSkillsSelect = ({
       </div>
 
       <div className={styles.field}>
-        <span className={styles.label}>Подкатегория навыка, которому хотите научиться</span>
+        <span id={subcategoryLabelId} className={styles.label}>
+          Подкатегория навыка, которому хотите научиться
+        </span>
 
         <Button
+          ref={subcategoryTriggerRef}
+          id={subcategoryTriggerId}
+          aria-labelledby={`${subcategoryLabelId} ${subcategoryTriggerId}`}
           variant="tertiary"
           isFullWidth
           className={styles.trigger}

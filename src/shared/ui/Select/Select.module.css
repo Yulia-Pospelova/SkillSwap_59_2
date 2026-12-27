@@ -110,8 +110,13 @@
   transition: background-color 0.15s ease;
 }
 
-.option:hover {
+.option:hover,
+.option:focus-visible {
   background-color: var(--color-bg);
+}
+
+.option:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
 }
 
 /* Выбранная опция */
@@ -120,7 +125,8 @@
   color: var(--color-text-on-light);
 }
 
-.selected:hover {
+.selected:hover,
+.selected:focus-visible {
   color: var(--color-text);
 }
 
