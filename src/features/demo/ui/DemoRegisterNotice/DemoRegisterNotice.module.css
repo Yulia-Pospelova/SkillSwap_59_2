@@ -1,0 +1,7 @@
+.notice {
+  margin: 0;
+  margin-block-end: var(--space-md);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}

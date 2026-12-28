@@ -1,0 +1,1 @@
+export { DemoRegisterNotice } from './DemoRegisterNotice'

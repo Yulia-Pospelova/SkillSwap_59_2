@@ -7,6 +7,8 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { ROUTES } from '@/shared/lib/constants'
 import { getReturnPath } from '@/shared/lib/returnPath'
 import type { LoginInput } from '@/shared/types'
+import { DEMO_ACCOUNT_EMAIL, IS_DEMO_MODE } from '@/api'
+import { DemoLoginButton } from '@/features/demo/ui/DemoLoginButton'
 
 export default function LoginPage() {
   const dispatch = useAppDispatch()
@@ -42,6 +44,12 @@ export default function LoginPage() {
         isLoading={isLoading}
         error={error}
       />
+      {IS_DEMO_MODE && (
+        <DemoLoginButton
+          disabled={isLoading}
+          onClick={() => void handleSubmit({ email: DEMO_ACCOUNT_EMAIL, password: '' })}
+        />
+      )}
     </AuthLayout>
   )
 }

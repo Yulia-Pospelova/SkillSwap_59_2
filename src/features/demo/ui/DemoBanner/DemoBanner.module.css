@@ -1,0 +1,65 @@
+.banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-xs) var(--space-12);
+  padding-block: var(--space-sm);
+  padding-inline: clamp(var(--space-md), 2.5vw, var(--space-36));
+  border-block-end: var(--control-border-width) solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+  line-height: var(--font-line-height-sm);
+}
+
+.icon {
+  flex-shrink: 0;
+  inline-size: var(--control-icon-size);
+  block-size: var(--control-icon-size);
+}
+
+.text {
+  margin: 0;
+}
+
+.textTitle {
+  font-weight: var(--font-weight-medium);
+}
+
+.resetButton {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.dialogTitle {
+  margin: 0;
+  font-family: var(--font-jost);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-2xl);
+  line-height: var(--font-line-height-2xl);
+}
+
+.dialogText {
+  margin: 0;
+}
+
+.dialogActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+@media (width >= 768px) {
+  .banner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .resetButton {
+    grid-column: auto;
+  }
+}
