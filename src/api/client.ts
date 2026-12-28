@@ -1,3 +1,6 @@
+import { demoRequest } from './demo/handlers'
+import { IS_DEMO_MODE } from './mode'
+
 const API_URL = 'https://beluza.pythonanywhere.com/api/'
 const TOKEN_KEY = 'skillswap_token'
 const REQUEST_TIMEOUT = 10000
@@ -58,8 +61,16 @@ export const request = async <T>(
   options: RequestInit = {},
   withToken = true,
 ): Promise<T> => {
-  const headers = new Headers(options.headers)
   const token = withToken ? getAuthToken() : null
+
+  if (IS_DEMO_MODE) {
+    return demoRequest<T>(path, options, token).catch((error: unknown) => {
+      if ((error as { statusCode?: number }).statusCode === 401) clearAuthToken()
+      throw error
+    })
+  }
+
+  const headers = new Headers(options.headers)
   if (token) headers.set('Authorization', `Token ${token}`)
 
   const controller = new AbortController()

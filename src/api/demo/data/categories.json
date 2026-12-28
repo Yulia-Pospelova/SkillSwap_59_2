@@ -1,0 +1,386 @@
+[
+  {
+    "id": 1,
+    "name": "Бизнес и карьера",
+    "sort": 1,
+    "color": "#E7F2F6",
+    "subcategories": [
+      {
+        "id": 1,
+        "name": "Управление командой",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 1
+      },
+      {
+        "id": 2,
+        "name": "Маркетинг и реклама",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 2
+      },
+      {
+        "id": 3,
+        "name": "Продажи и переговоры",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 3
+      },
+      {
+        "id": 4,
+        "name": "Личный бренд",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 4
+      },
+      {
+        "id": 5,
+        "name": "Резюме и собеседование",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 5
+      },
+      {
+        "id": 6,
+        "name": "Тайм-менеджмент",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 6
+      },
+      {
+        "id": 7,
+        "name": "Проектное управление",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 7
+      },
+      {
+        "id": 8,
+        "name": "Предпринимательство",
+        "category_id": 1,
+        "category_name": "Бизнес и карьера",
+        "color": "#E7F2F6",
+        "sort": 8
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Иностранные языки",
+    "sort": 2,
+    "color": "#EBE5C5",
+    "subcategories": [
+      {
+        "id": 9,
+        "name": "Английский",
+        "category_id": 2,
+        "category_name": "Иностранные языки",
+        "color": "#EBE5C5",
+        "sort": 1
+      },
+      {
+        "id": 10,
+        "name": "Французский",
+        "category_id": 2,
+        "category_name": "Иностранные языки",
+        "color": "#EBE5C5",
+        "sort": 2
+      },
+      {
+        "id": 11,
+        "name": "Испанский",
+        "category_id": 2,
+        "category_name": "Иностранные языки",
+        "color": "#EBE5C5",
+        "sort": 3
+      },
+      {
+        "id": 12,
+        "name": "Немецкий",
+        "category_id": 2,
+        "category_name": "Иностранные языки",
+        "color": "#EBE5C5",
+        "sort": 4
+      },
+      {
+        "id": 13,
+        "name": "Китайский",
+        "category_id": 2,
+        "category_name": "Иностранные языки",
+        "color": "#EBE5C5",
+        "sort": 5
+      },
+      {
+        "id": 14,
+        "name": "Японский",
+        "category_id": 2,
+        "category_name": "Иностранные языки",
+        "color": "#EBE5C5",
+        "sort": 6
+      },
+      {
+        "id": 15,
+        "name": "Подготовка к экзаменам (IELTS, TOEFL)",
+        "category_id": 2,
+        "category_name": "Иностранные языки",
+        "color": "#EBE5C5",
+        "sort": 7
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Дом и уют",
+    "sort": 3,
+    "color": "#FAEBD7",
+    "subcategories": [
+      {
+        "id": 16,
+        "name": "Уборка и организация",
+        "category_id": 3,
+        "category_name": "Дом и уют",
+        "color": "#FAEBD7",
+        "sort": 1
+      },
+      {
+        "id": 17,
+        "name": "Домашние финансы",
+        "category_id": 3,
+        "category_name": "Дом и уют",
+        "color": "#FAEBD7",
+        "sort": 2
+      },
+      {
+        "id": 18,
+        "name": "Приготовление еды",
+        "category_id": 3,
+        "category_name": "Дом и уют",
+        "color": "#FAEBD7",
+        "sort": 3
+      },
+      {
+        "id": 19,
+        "name": "Домашние растения",
+        "category_id": 3,
+        "category_name": "Дом и уют",
+        "color": "#FAEBD7",
+        "sort": 4
+      },
+      {
+        "id": 20,
+        "name": "Ремонт",
+        "category_id": 3,
+        "category_name": "Дом и уют",
+        "color": "#FAEBD7",
+        "sort": 5
+      },
+      {
+        "id": 21,
+        "name": "Хранение вещей",
+        "category_id": 3,
+        "category_name": "Дом и уют",
+        "color": "#FAEBD7",
+        "sort": 6
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Творчество и искусство",
+    "sort": 4,
+    "color": "#F7E7F2",
+    "subcategories": [
+      {
+        "id": 22,
+        "name": "Рисование и иллюстрация",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 1
+      },
+      {
+        "id": 23,
+        "name": "Фотография",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 2
+      },
+      {
+        "id": 24,
+        "name": "Видеомонтаж",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 3
+      },
+      {
+        "id": 25,
+        "name": "Музыка и звук",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 4
+      },
+      {
+        "id": 26,
+        "name": "Актёрское мастерство",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 5
+      },
+      {
+        "id": 27,
+        "name": "Креативное письмо",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 6
+      },
+      {
+        "id": 28,
+        "name": "Арт-терапия",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 7
+      },
+      {
+        "id": 29,
+        "name": "Декор и DIY",
+        "category_id": 4,
+        "category_name": "Творчество и искусство",
+        "color": "#F7E7F2",
+        "sort": 8
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Образование и развитие",
+    "sort": 5,
+    "color": "#EAEAF8",
+    "subcategories": [
+      {
+        "id": 30,
+        "name": "Личностное развитие",
+        "category_id": 5,
+        "category_name": "Образование и развитие",
+        "color": "#EAEAF8",
+        "sort": 1
+      },
+      {
+        "id": 31,
+        "name": "Навыки обучения",
+        "category_id": 5,
+        "category_name": "Образование и развитие",
+        "color": "#EAEAF8",
+        "sort": 2
+      },
+      {
+        "id": 32,
+        "name": "Когнитивные техники",
+        "category_id": 5,
+        "category_name": "Образование и развитие",
+        "color": "#EAEAF8",
+        "sort": 3
+      },
+      {
+        "id": 33,
+        "name": "Скорочтение",
+        "category_id": 5,
+        "category_name": "Образование и развитие",
+        "color": "#EAEAF8",
+        "sort": 4
+      },
+      {
+        "id": 34,
+        "name": "Навыки преподавания",
+        "category_id": 5,
+        "category_name": "Образование и развитие",
+        "color": "#EAEAF8",
+        "sort": 5
+      },
+      {
+        "id": 35,
+        "name": "Коучинг",
+        "category_id": 5,
+        "category_name": "Образование и развитие",
+        "color": "#EAEAF8",
+        "sort": 6
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Здоровье и лайфстайл",
+    "sort": 6,
+    "color": "#E9F7E7",
+    "subcategories": [
+      {
+        "id": 36,
+        "name": "Йога и медитация",
+        "category_id": 6,
+        "category_name": "Здоровье и лайфстайл",
+        "color": "#E9F7E7",
+        "sort": 1
+      },
+      {
+        "id": 37,
+        "name": "Питание и ЗОЖ",
+        "category_id": 6,
+        "category_name": "Здоровье и лайфстайл",
+        "color": "#E9F7E7",
+        "sort": 2
+      },
+      {
+        "id": 38,
+        "name": "Ментальное здоровье",
+        "category_id": 6,
+        "category_name": "Здоровье и лайфстайл",
+        "color": "#E9F7E7",
+        "sort": 3
+      },
+      {
+        "id": 39,
+        "name": "Осознанность",
+        "category_id": 6,
+        "category_name": "Здоровье и лайфстайл",
+        "color": "#E9F7E7",
+        "sort": 4
+      },
+      {
+        "id": 40,
+        "name": "Физические тренировки",
+        "category_id": 6,
+        "category_name": "Здоровье и лайфстайл",
+        "color": "#E9F7E7",
+        "sort": 5
+      },
+      {
+        "id": 41,
+        "name": "Сон и восстановление",
+        "category_id": 6,
+        "category_name": "Здоровье и лайфстайл",
+        "color": "#E9F7E7",
+        "sort": 6
+      },
+      {
+        "id": 42,
+        "name": "Баланс жизни и работы",
+        "category_id": 6,
+        "category_name": "Здоровье и лайфстайл",
+        "color": "#E9F7E7",
+        "sort": 7
+      }
+    ]
+  }
+]

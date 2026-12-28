@@ -74,7 +74,7 @@ export function UserCard({ user, onLikeToggle, onDetailsClick }: Props) {
           )}
 
           <div className={styles.userDetails}>
-            <h3 className={styles.name}>{user.name}</h3>
+            <h3 className={styles.name}>{user.name.split(' ')[0]}</h3>
             <p className={styles.location}>
               {user.city ?? 'Город не указан'}
               {user.age !== null && `, ${user.age} ${getAgeWord(user.age)}`}

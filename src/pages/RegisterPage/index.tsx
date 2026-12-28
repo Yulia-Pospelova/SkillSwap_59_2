@@ -13,7 +13,8 @@ import {
 import { RegisterPreview } from '@/features/auth/ui/RegisterPreview'
 import { clearError, register, selectAuthError, selectAuthIsLoading } from '@/features/auth/model/authSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { getCities, getCategories, getSubcategories } from '@/api'
+import { getCities, getCategories, getSubcategories, IS_DEMO_MODE } from '@/api'
+import { DemoRegisterNotice } from '@/features/demo/ui/DemoRegisterNotice'
 import { getReturnPath } from '@/shared/lib/returnPath'
 import { normalizeEmail } from '@/shared/lib/email'
 import type {
@@ -183,6 +184,8 @@ export default function RegisterPage() {
       {dataError && <div className={styles.errorBox}>{dataError}</div>}
 
       <AuthLayout step={step} onClose={handleClose}>
+        {step === 1 && IS_DEMO_MODE && <DemoRegisterNotice />}
+
         {step === 1 && (
           <RegisterAccountForm
             email={email}

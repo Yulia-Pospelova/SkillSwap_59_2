@@ -549,7 +549,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                     {user.name}
                   </span>
                   <img
-                    src={user.avatar_url || '/images/avatar.jpg'}
+                    src={user.avatar_url || `${import.meta.env.BASE_URL}images/avatar.jpg`}
                     alt={user.name}
                     className={styles.avatar}
                   />
