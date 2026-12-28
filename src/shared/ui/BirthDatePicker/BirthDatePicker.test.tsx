@@ -43,4 +43,23 @@ describe('BirthDatePicker', () => {
 
     expect(onChange).not.toHaveBeenCalledWith(expect.stringMatching(/\d/))
   })
+
+  it('меняет выбранную дату при смене месяца и года в календаре', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(<BirthDatePicker value="2000-12-05" onChange={onChange} />)
+
+    const input = screen.getByPlaceholderText('дд.мм.гггг')
+    await user.click(input)
+    await user.click(screen.getByRole('button', { name: '2000' }))
+    await user.click(screen.getByRole('button', { name: '1996' }))
+    expect(input).toHaveValue('05.12.1996')
+
+    await user.click(screen.getByRole('button', { name: 'декабрь' }))
+    await user.click(screen.getByRole('button', { name: 'март' }))
+    expect(input).toHaveValue('05.03.1996')
+
+    await user.click(screen.getByRole('button', { name: 'Выбрать' }))
+    expect(onChange).toHaveBeenLastCalledWith('1996-03-05')
+  })
 })

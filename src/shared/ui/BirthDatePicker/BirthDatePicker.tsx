@@ -1,7 +1,20 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react'
 import DatePicker, { registerLocale, CalendarContainer } from 'react-datepicker'
 import { ru } from 'date-fns/locale/ru'
-import { format, parseISO, isValid, getMonth, getYear } from 'date-fns'
+import {
+  format,
+  parseISO,
+  isValid,
+  getMonth,
+  getYear,
+  getDate,
+  getDaysInMonth,
+  min,
+  setDate,
+  setMonth,
+  setYear,
+  startOfMonth,
+} from 'date-fns'
 import { CalendarIcon } from '../icons/CalendarIcon'
 import { ArrowDownIcon } from '../icons/ArrowDownIcon'
 import { Button } from '../Button/Button'
@@ -88,6 +101,15 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
     }
   }
 
+  const changeTempDate = (update: (date: Date) => Date) => {
+    setTempDate((prev) => {
+      if (!prev) return prev
+      const month = update(startOfMonth(prev))
+      const day = Math.min(getDate(prev), getDaysInMonth(month))
+      return min([setDate(month, day), new Date()])
+    })
+  }
+
   const handleOpen = () => {
     setTempDate(committedDate)
     setOpenDropdown(null)
@@ -162,6 +184,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
                         }`}
                         onClick={() => {
                           changeMonth(index)
+                          changeTempDate((current) => setMonth(current, index))
                           setOpenDropdown(null)
                         }}
                       >
@@ -200,6 +223,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
                         }`}
                         onClick={() => {
                           changeYear(year)
+                          changeTempDate((current) => setYear(current, year))
                           setOpenDropdown(null)
                         }}
                       >
