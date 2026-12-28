@@ -5,9 +5,9 @@ import { ROUTES } from '@/shared/lib/constants'
 import { useAppDispatch } from '@/store/hooks'
 import { MainLayout } from '@/app/layouts/MainLayout'
 import { ProtectedRoute } from './ProtectedRoute'
+import CatalogPage from '@/pages/CatalogPage'
 
-// Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
-const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
+// Lazy-загрузка страниц, кроме главной — каждая страница грузится только при переходе на неё
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
