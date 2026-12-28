@@ -20,7 +20,7 @@ export const DemoBanner = () => {
         <strong className={styles.textTitle}>Демонстрационная версия.</strong> Все пользователи
         вымышленные, а изменения сохраняются только в вашем браузере.
       </p>
-      <Button variant="text" className={styles.resetButton} onClick={() => setIsConfirmOpen(true)}>
+      <Button variant="text" onClick={() => setIsConfirmOpen(true)}>
         Сбросить демоданные
       </Button>
 

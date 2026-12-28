@@ -1,10 +1,10 @@
 .banner {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: var(--space-xs) var(--space-12);
+  gap: var(--space-12);
   padding-block: var(--space-sm);
-  padding-inline: clamp(var(--space-md), 2.5vw, var(--space-36));
+  padding-inline: var(--space-36);
   border-block-end: var(--control-border-width) solid var(--color-border);
   background-color: var(--color-bg-secondary);
   color: var(--color-text);
@@ -12,7 +12,6 @@
 }
 
 .icon {
-  flex-shrink: 0;
   inline-size: var(--control-icon-size);
   block-size: var(--control-icon-size);
 }
@@ -23,11 +22,6 @@
 
 .textTitle {
   font-weight: var(--font-weight-medium);
-}
-
-.resetButton {
-  grid-column: 2;
-  justify-self: start;
 }
 
 .dialog {
@@ -52,14 +46,4 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-sm);
-}
-
-@media (width >= 768px) {
-  .banner {
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .resetButton {
-    grid-column: auto;
-  }
 }
