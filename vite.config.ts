@@ -4,7 +4,8 @@ import svgr from 'vite-plugin-svgr'
 import { resolve } from 'path'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/SkillSwap_59_2/' : '/',
   plugins: [
     react(),
     svgr(),
@@ -14,4 +15,4 @@ export default defineConfig({
       '@': resolve(__dirname, './src'),
     },
   },
-})
+}))

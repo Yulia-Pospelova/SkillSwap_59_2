@@ -27,7 +27,7 @@ export function AppRouter() {
   }, [dispatch])
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Suspense fallback={<div>Загрузка...</div>}>
         <Routes>
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
