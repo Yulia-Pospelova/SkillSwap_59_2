@@ -1,27 +1,133 @@
 # SkillSwap
 
-Платформа обмена навыками.
+Платформа обмена навыками: пользователи находят, чему научиться, и предлагают обмен своим навыком.
 
-Сайт: https://skillswap-59-2.github.io
+Демоверсия: https://yulia-pospelova.github.io/SkillSwap_59_2/
 
 ---
 
-## Быстрый старт
+## Скриншоты
+
+![Каталог с выбранными фильтрами навыков](docs/screenshots/catalog.png)
+
+![Страница пользователя: навык, предложение обмена и похожие предложения](docs/screenshots/user.png)
+
+![Личный кабинет: личные данные](docs/screenshots/profile.png)
+
+![Каталог в тёмной теме](docs/screenshots/catalog-dark.png)
+
+---
+
+## Основная функциональность
+
+- Каталог пользователей: подборки «Популярное», «Новое» и «Рекомендуем».
+- Поиск по навыкам и фильтры: режим поиска («Хочу научиться», «Могу научить»), категории и подкатегории навыков, пол автора, город.
+- Страница пользователя с описанием навыка и блоком «Похожие предложения».
+- Сердечки и страница «Избранное».
+- Предложение обмена и уведомления о нём.
+- Регистрация в три шага и вход. После входа или регистрации пользователь возвращается на страницу, с которой перешёл к авторизации.
+- Личный кабинет: редактирование личных данных и аватара (в демоверсии смена аватара недоступна).
+- Светлая и тёмная тема.
+
+---
+
+## Технологический стек
+
+| Задача | Инструменты |
+| --- | --- |
+| Интерфейс и типизация | React 18, TypeScript |
+| Сборка и локальная разработка | Vite |
+| Маршрутизация | React Router 6 |
+| Состояние приложения | Redux Toolkit, React Redux |
+| Выбор даты | react-datepicker, date-fns |
+| Стили | CSS Modules, CSS-переменные |
+| Разработка компонентов | Storybook |
+| Тестирование | Vitest, React Testing Library, user-event, jsdom |
+| Проверка и форматирование кода | ESLint, Stylelint, Prettier |
+| Автоматические проверки и публикация | GitHub Actions, GitHub Pages |
+
+---
+
+## Командный проект и мой вклад
+
+SkillSwap — командный учебный проект Яндекс Практикума: месяц работы в команде по ТЗ. Интерфейс разработан по макету Figma, рассчитанному на ширину 1440 px.
+
+Это мой форк: после сдачи проекта я доработала его и опубликовала демоверсию.
+
+В команде я сделала 13 принятых Pull Request. Ссылки ведут на коммиты слияния в этом репозитории — там виден код каждого PR.
+
+- **UI Kit и Storybook.** Компоненты Button, Input и Textarea; тесты для Button и Input. Цвета макета и переменные типографики и размеров в `global.css`, подключение Vitest и проверки типов в CI ([PR 10](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/3e21940f1f7d8fa44779c19a77749d699c73edb2)). Подключение Storybook и истории компонентов UI Kit ([PR 17](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/b5140237a2e15181dc1ff0e2c1fbbe437a3cab4f)).
+
+- **Формы регистрации.** Первый шаг регистрации с тестами ([PR 42](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/8abda0a019620b23fbc5ab9fc2b57f522a4c701c)). Форма навыка на третьем шаге: ошибки под полями, подсветка полей с ошибкой и связь поля с текстом ошибки для скринридера, состояние ошибки в Select и Textarea с тестами ([PR 179](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/2fadfd120919a46ff491ac4b55942dbc8e0ec28d)).
+
+- **Личный кабинет.** Страница «Личные данные» с сохранением на сервер ([PR 94](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/49c604e7defe5f7720fd9278bfa4b6dffc9414fc)), выбор аватара ([PR 88](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/fff6d3a21dd9083b5237eeaede329cc16e8523c1)), меню профиля: пункты стали кнопками с фокусом для клавиатуры ([PR 69](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/c62970d6a180af64217aa86a0a24116f27a136cb)).
+
+- **Фильтры каталога.** Панель фильтров и фильтр навыков ([PR 71](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/49056ca098796f386a4428eaa3e53fe016f42a6f)), список выбранных фильтров ([PR 164](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/b5b1c9fba99ffa32222f8722266b05502d25b4a5)), раскрытие категорий по названию, работа с клавиатуры и единая рамка фокуса для всего сайта ([PR 191](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/dc86949ac47bc6b7825dbaa9228bcef97482db64)).
+
+- **Тёмная тема.** Цвета, адаптация иконок и иллюстраций, переключатель темы ([PR 138](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/0d67ca5448e24aa4b014b35ba53d87034129deae)).
+
+- **Похожие предложения.** Блок на странице пользователя ([PR 132](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/4a42f3d5303e5ed7a6fd2a4928670508d025b387)).
+
+- **Публикация.** Публикация командного сайта на GitHub Pages: скрипт и инструкция ([PR 147](https://github.com/Yulia-Pospelova/SkillSwap_59_2/commit/8143990dcf49bbdb7c2f4f3ffc30c868c459abfc)).
+
+---
+
+## Мои доработки после сдачи
+
+- **Возврат после входа или регистрации и фильтры в адресе** ([PR 1](https://github.com/Yulia-Pospelova/SkillSwap_59_2/pull/1)). После входа или регистрации пользователь возвращается на страницу, с которой перешёл к авторизации. Выбранные фильтры каталога сохраняются в адресе страницы и восстанавливаются после обновления и после возврата со входа. Исправления входа и регистрации: сердечки после выхода, единая проверка почты, ошибки на шаге 2 доступны скринридеру, текст ошибки входа по макету.
+- **Формы с клавиатуры** ([PR 2](https://github.com/Yulia-Pospelova/SkillSwap_59_2/pull/2)). Выпадающие списки, выбор города и даты рождения работают с клавиатуры (стрелки, Home, End, Enter, Esc, Tab), у полей есть подписи. Дату можно ввести цифрами — точки ставятся сами.
+- В календаре даты рождения смена месяца и года сразу меняет выбранную дату в поле.
+- Демоверсия без командного сервера (см. «Демоверсия»).
+- Публикация на свой GitHub Pages через GitHub Actions: внутренние страницы открываются по прямому адресу и после обновления, шрифты загружаются заранее.
+
+---
+
+## Демоверсия
+
+Все пользователи вымышленные. Запросы к серверу не отправляются: данные хранятся в браузере (localStorage) и сохраняются после обновления страницы.
+
+- Вход без регистрации — кнопка «Войти как демопользователь».
+- Работают каталог и фильтры, страница пользователя, сердечки, предложение обмена, уведомления и правка личных данных.
+- «Сбросить демоданные» в плашке вверху возвращает исходные данные.
+
+Ограничения:
+
+- Регистрация имитируется в браузере, настоящая учётная запись не создаётся. Пароль не сохраняется и не проверяется: войти в созданную учётную запись можно по почте с любым паролем.
+- Фото профиля в демоверсии не меняется.
+- Вместо фотографий навыков показываются заглушки.
+
+Аватары — DiceBear Lorelei (CC0).
+
+---
+
+## Требования
+
+Node.js 20 (эта версия используется в CI) и npm.
+
+## Установка и запуск
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Открой [http://localhost:5173](http://localhost:5173)
+Открой [http://localhost:5173](http://localhost:5173). Сайт запустится в деморежиме.
 
----
+## Доступные скрипты
 
-## State management
-
-Проект использует **Redux Toolkit**. Store настроен в `src/store/index.ts`.
-
-Для работы со store используй типизированные хуки из `src/store/hooks.ts` — `useAppDispatch` и `useAppSelector` вместо оригинальных из react-redux.
+| Скрипт | Что делает |
+| --- | --- |
+| `npm run dev` | Запуск dev-сервера (деморежим) |
+| `npm run dev:team-server` | Запуск с командным сервером вместо демоданных |
+| `npm run build` | Проверка типов и сборка в папку `dist/` |
+| `npm run preview` | Просмотр готовой сборки |
+| `npm run lint` | Проверка ESLint и Stylelint |
+| `npm run lint:fix` | Автоисправление ошибок ESLint и Stylelint |
+| `npm run format` | Форматирование через Prettier |
+| `npm run test` | Запуск тестов |
+| `npm run test:watch` | Тесты в режиме наблюдения |
+| `npm run storybook` | Запуск Storybook на порту 6006 |
+| `npm run build-storybook` | Сборка Storybook в папку `storybook-static/` |
 
 ---
 
@@ -29,73 +135,65 @@ npm run dev
 
 ```
 src/
-├── api/                  # функции для запросов к серверу
+├── api/                  # запросы к серверу и деморежим
+│   └── demo/             # демоданные и обработка запросов в браузере
 ├── app/
-│   ├── providers/        # StoreProvider, RouterProvider
+│   ├── layouts/          # общий каркас страниц
+│   ├── providers/        # StoreProvider, RouterProvider, ProtectedRoute
 │   └── styles/           # global.css с CSS-переменными
-├── entities/             # Доменные модели: Skill, User, Request
-│   ├── skill/
-│   ├── user/
-│   └── request/
-├── features/             # Фичи: auth, skills, favorites, requests
-├── pages/                # Страницы приложения
+├── entities/             # доменные модели: skill, user, request
+├── features/             # auth, catalog, profile, demo
+├── pages/                # страницы приложения
 ├── shared/
-│   ├── hooks/            # useDebounce, useLocalStorage
-│   ├── lib/              # constants, helpers
+│   ├── hooks/            # useDebounce, useLocalStorage, useTheme
+│   ├── lib/              # константы и вспомогательные функции
 │   ├── types/            # общие TypeScript-типы
-│   └── ui/               # атомарные компоненты
+│   └── ui/               # UI Kit
 ├── store/                # Redux store и типизированные хуки
-└── widgets/              # Составные блоки: Header, SkillCard, FiltersBar
-
+└── widgets/              # Header, Footer, UsersGrid, SimilarOffers и другие блоки
 ```
 
----
+## State management
+
+Проект использует **Redux Toolkit**. Store настроен в `src/store/index.ts`.
+
+Для работы со store используются типизированные хуки из `src/store/hooks.ts` — `useAppDispatch` и `useAppSelector`.
+
+## Роутинг
+
+Маршруты объявлены в `src/shared/lib/constants.ts` → `ROUTES`, роутер — в `src/app/providers/RouterProvider.tsx`.
+
+Страницы, кроме главной, загружаются лениво — при первом переходе на них. Страницы, доступные только после входа, обёрнуты в `ProtectedRoute`: без входа он отправляет на страницу входа.
 
 ## Работа с API
 
-Функции для запросов находятся в src/api. Они разделены по темам: авторизация,
-каталог, профиль, навыки, избранное и уведомления. Общие типы лежат в
-src/shared/types/index.ts. Функции можно импортировать из @/api.
+Функции для запросов находятся в `src/api` и разделены по темам: авторизация, каталог, пользователи, избранное и обмен, уведомления. Общие типы лежат в `src/shared/types/index.ts`. Функции импортируются из `@/api`.
 
-Для каталога есть fetchUsers и fetchUserById. В fetchUserById нужно передавать
-ID пользователя. fetchUsers и getFavorites возвращают сразу весь список,
-поэтому фильтрация делается на фронте.
+Все запросы проходят через `request()` в `src/api/client.ts`. Он выбирает один из двух режимов.
 
-Для форм с категориями есть getCategories и getSubcategories. После выбора
-категории подкатегории можно отфильтровать по category_id.
+**Деморежим** — по умолчанию, в том числе в опубликованной версии. Запросы обрабатывает `src/api/demo` в браузере, на сервер ничего не отправляется. Данные хранятся в localStorage.
 
-Для регистрации, входа и профиля есть registerUser, loginUser, getMe и
-updateMe. После входа токен сохраняется в браузере и добавляется к запросам
-автоматически. Аватар загружается отдельно через uploadMyAvatar.
+**Командный сервер** — `npm run dev:team-server` (настройка `VITE_DEMO_MODE=false` в `.env.team-server`). Запросы отправляются на https://beluza.pythonanywhere.com/api/, после входа токен сохраняется в браузере и добавляется к запросам автоматически.
 
-Свой навык можно получить через getMySkill и изменить через updateMySkill.
-Фотографии навыка добавляются и удаляются отдельными запросами. Для избранного
-и обмена есть getFavorites, setFavorite и offerExchange.
+Основные функции:
 
-Уведомления загружаются через getNotifications. После изменения уведомлений
-список лучше запросить заново, чтобы на странице появились актуальные данные.
-
-Старые файлы в public/db остались от шаблона и больше не используются.
+- каталог — `fetchUsers`, `fetchUserById`; `fetchUsers` и `getFavorites` возвращают весь список, поэтому фильтрация делается на фронте;
+- категории — `getCategories`, `getSubcategories`;
+- регистрация, вход и профиль — `registerUser`, `loginUser`, `getMe`, `updateMe`, аватар — `uploadMyAvatar`;
+- избранное и обмен — `getFavorites`, `setFavorite`, `offerExchange`;
+- уведомления — `getNotifications`.
 
 ---
 
-## Доступные скрипты
+## Тестирование
 
-| Скрипт | Что делает |
-|--------|------------|
-| `npm run dev` | Запуск dev-сервера |
-| `npm run build` | Сборка для продакшена |
-| `npm run lint` | Проверка ESLint + Stylelint |
-| `npm run lint:fix` | Автоисправление lint-ошибок |
-| `npm run format` | Форматирование через Prettier |
-| `npm run test` | Запуск тестов |
-| `npm run test:watch` | Тесты в watch-режиме |
-| `npm run test:coverage` | Покрытие (цель ≥ 70%) |
-| `npm run storybook` | Запуск Storybook на порту 6006 |
-| `npm run build-storybook` | Сборка Storybook в `storybook-static` |
-| `npm run deploy` | Публикация develop на сайт (см. «Публикация сайта») |
+Тесты лежат рядом с кодом в файлах `*.test.ts` и `*.test.tsx`.
 
----
+```bash
+npm run test
+```
+
+Тесты деморежима (`src/api/demo/demo.test.ts`) проверяют, что демоданные сохраняются после перезагрузки, пароль не попадает в localStorage, а запросы к командному серверу не отправляются.
 
 ## Storybook
 
@@ -109,106 +207,24 @@ npm run storybook
 
 Истории лежат рядом с компонентами, например `src/shared/ui/Button/Button.stories.tsx`. Общие стили приложения подключены в `.storybook/preview.ts`.
 
-Сборка статической версии — `npm run build-storybook`, результат в папке `storybook-static` (в git не попадает).
+---
+
+## CI/CD и публикация
+
+**Проверки.** GitHub Actions (`.github/workflows/ci.yml`) запускается на каждый push в `main` и `develop` и на каждый Pull Request в `develop`: `npm run lint`, `tsc -b`, `npm run test`, `npm run build`.
+
+**Публикация.** Сайт публикуется сам после каждого push в `develop` (`.github/workflows/deploy.yml`): сборка в деморежиме и копия `index.html` в `404.html` — так внутренние страницы открываются по прямому адресу и после обновления. Запустить вручную: Actions → Deploy to GitHub Pages → Run workflow.
+
+Один раз перед первой публикацией: Settings → Pages → Source: GitHub Actions.
+
+После публикации проверить сайт: открыть карточку пользователя и нажать F5 — страница должна открыться снова. При прямом открытии внутренней страницы сервер может вернуть HTTP 404 — это особенность способа публикации через `404.html`, страница при этом работает.
 
 ---
 
-## Роутинг
+## Как была организована командная разработка
 
-Маршруты объявлены в `src/shared/lib/constants.ts` → `ROUTES`.
-
-Lazy-загрузка уже настроена в `src/app/providers/RouterProvider.tsx`.
-
-Для защищённых маршрутов добавь компонент `PrivateRoute` в `src/features/auth/ui/`.
-
----
-
-## Переменные окружения
-
-Создай `.env.local` для локальных настроек (в `.gitignore` уже исключён):
-
-```
-VITE_APP_TITLE=SkillSwap
-```
-
-Доступ в коде: `import.meta.env.VITE_APP_TITLE`
-
----
-
-## Адрес API
-
-Все запросы отправляются на https://beluza.pythonanywhere.com/api/.
-
----
-
-## Публикация сайта
-
-Сайт: https://skillswap-59-2.github.io (GitHub Pages, репозиторий `skillswap-59-2/skillswap-59-2.github.io`, ветка `gh-pages`).
-
-Публиковать может участник, принявший приглашение с доступом Write в репозиторий сайта.
-
-Один раз перед первой публикацией — указать в этом проекте скрытую почту GitHub (её адрес на https://github.com/settings/emails):
-
-```bash
-git config user.email "…@users.noreply.github.com"
-```
-
-Публикация:
-
-```bash
-npm run deploy
-```
-
-- собирается свежая `develop` с GitHub, а не текущая ветка — незакоммиченные изменения на сайт не попадут;
-- в конце должно быть `✔ Файлы отправлены: сборка develop <хеш>`;
-- при ошибке — `✖ Ошибка на шаге «…»`. Если шаг не «Отправка на GitHub», на сайт ничего не отправлено. Если ошибка на отправке — открыть сайт и проверить, обновился ли он.
-
-После публикации проверить сайт: обновление GitHub Pages может занять до 10 минут. Открыть сайт, обновить страницу (Ctrl+F5), открыть карточку пользователя и нажать F5 — страница должна открыться снова. При прямом открытии внутренней страницы сервер может вернуть HTTP 404 — это особенность способа публикации через `404.html`, страница при этом работает.
-
----
-
-## Git-процесс
-
-```
-main        ← только стабильный код, не трогаем напрямую
-└── develop ← основная ветка разработки, PR только сюда
-    └── feature/catalog-filters   ← твоя задача
-        └── → PR → code review → merge в develop
-```
-
-Перед началом каждой задачи:
-```bash
-git checkout develop
-git pull
-git checkout -b feature/название-задачи
-```
-
-После завершения:
-```bash
-git push -u origin feature/название-задачи
-# открываешь PR из своей ветки → в develop
-```
-
-Ветки называй: `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`
-
-Коммиты по [Conventional Commits](https://www.conventionalcommits.org/ru/):
-```
-feat: добавить фильтр по категориям
-fix: исправить отображение карточки на мобильном
-refactor: вынести логику избранного в хук
-```
-
-PR — не больше ~200 строк изменений. Вливает только тимлид или его заместитель. `--force` и `merge --no-ff` в `develop` запрещены.
-
----
-
-## CI
-
-GitHub Actions запускается на каждый push и PR:
-- `npm run lint`
-- `tsc --noEmit`
-- `npm run test`
-- `npm run build`
-
-Если CI красный — PR не мержится.
-
+- Основная ветка разработки — `develop`, стабильная версия — `main`.
+- Каждая задача — в отдельной ветке от `develop` с префиксом `feature/`, `fix/`, `refactor/`, `docs/` или `chore/`.
+- Коммиты — по [Conventional Commits](https://www.conventionalcommits.org/ru/): `feat:`, `fix:`, `refactor:`.
+- Изменения попадали в `develop` через Pull Request после code review.
+- Каждый Pull Request проходил автоматические проверки в GitHub Actions: линтеры, типы, тесты и сборка.
